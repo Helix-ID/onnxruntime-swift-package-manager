@@ -9,9 +9,10 @@
 // (commit b7fb7f7), unchanged. The binary is ONNX Runtime 1.24.2 built by Helix from Microsoft's v1.24.2 source with
 // only the operators of the models in HelixVoice's manifest (tools/required_operators.config) and only the CPU
 // execution provider, which is all HelixVoice uses. tools/build-reduced-ort.sh rebuilds it with Xcode 16.2, like
-// Microsoft's release, and on those models it gives the same outputs as Microsoft's 1.24.2, bit for bit. A model with
-// an operator outside the list, or at an opset the list leaves out, fails to load: add the operator to the list and
-// rebuild before such a model ships.
+// Microsoft's release, and on those models it gives the same outputs as Microsoft's 1.24.2, bit for bit, in Helix's
+// tests on macOS and the iOS Simulator. A model with an operator outside the list, or at an opset whose kernel the list
+// leaves out, fails to load, and ORT's optimizer can fuse listed operators into ones outside it: load a new model with
+// this binary and add what it needs to the list before the model ships.
 //
 // The binary is a LIBRARY-format xcframework. Framework bundles get embedded in the app with a generated stub dylib
 // that App Store Connect rejects (ITMS-90208); a library-format xcframework is link-only, so nothing is embedded.
@@ -32,7 +33,7 @@ let package = Package(
         .testTarget(name: "OnnxRuntimeBindingsTests",
                     dependencies: ["OnnxRuntimeBindings"],
                     path: "swift/OnnxRuntimeBindingsTests",
-                    resources: [.copy("Resources/single_add.basic.ort")]),
+                    resources: [.copy("Resources/single_add.onnx")]),
         .binaryTarget(name: "onnxruntime",
                       url: "https://github.com/Helix-ID/onnxruntime-swift-package-manager/releases/download/1.24.2-helix.1/onnxruntime-libs-1.24.2-helix.1.zip",
                       checksum: "2df92bb8aba5a0ddf66b4ae4254bd56c21185eb67f7e01c80bd593cdf1f08162"),
