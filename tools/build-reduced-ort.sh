@@ -7,7 +7,8 @@
 # as /Applications/Xcode_16.2.app; it doesn't have to open, the command-line tools are enough.
 # Run it from a Python venv with cmake in it (python3 -m venv v && v/bin/pip install cmake && . v/bin/activate); the
 # release was built with Python 3.12 and cmake 3.31. The onnxruntime checkout must be the v1.24.2 tag, unmodified; the
-# build writes only to <work dir>.
+# build writes only to <work dir>. ORT embeds its source and build paths in the binary, so keep both outside your home
+# directory: the release was built from /tmp/helix-ort-1.24.2/onnxruntime into /tmp/helix-ort-1.24.2/work.
 #
 # Usage: build-reduced-ort.sh <onnxruntime checkout> <work dir>
 # Output: <work dir>/out/onnxruntime.xcframework and onnxruntime-libs.zip, with the checksum for Package.swift. Attach the
@@ -28,6 +29,8 @@ VENV=$(python3 -c 'import sys; print(sys.prefix if sys.prefix != sys.base_prefix
 # (Homebrew's, or the Android SDK emulator's) replaces ORT's own and breaks the macOS slice.
 export PATH="$VENV/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
+[[ $WORK == /* ]] || WORK=$PWD/$WORK
+[[ $ORT != "$HOME"/* && $WORK != "$HOME"/* ]] || { echo "keep the checkout and <work dir> outside $HOME (see the header)" >&2; exit 1; }
 mkdir -p "$WORK"; WORK=$(cd "$WORK" && pwd)
 python3 "$ORT/tools/ci_build/github/apple/build_apple_framework.py" --config Release --build_dir "$WORK/build" \
   --include_ops_by_config "$HERE/required_operators.config" "$HERE/apple_framework_build_settings.json"
