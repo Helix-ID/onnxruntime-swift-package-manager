@@ -29,5 +29,6 @@ rm -rf "$OUT/stage"
 ids=$(plutil -extract AvailableLibraries json -o - "$OUT/onnxruntime.xcframework/Info.plist" | python3 -c 'import json,sys; print(" ".join(sorted(l["LibraryIdentifier"] for l in json.load(sys.stdin))))')
 [[ $ids == "ios-arm64 ios-arm64_x86_64-simulator macos-arm64_x86_64" ]] || { echo "unexpected slices: $ids" >&2; exit 1; }
 ! find "$OUT" -name coreml_provider_factory.h | grep -q . || { echo "Core ML header present" >&2; exit 1; }
-(cd "$OUT" && zip -q -X -r -y onnxruntime-libs.zip onnxruntime.xcframework && swift package compute-checksum onnxruntime-libs.zip && ls -l onnxruntime-libs.zip)
+cp "$BUILD/framework_out/LICENSE" "$OUT/"   # ORT's MIT licence, which has to travel with the binary
+(cd "$OUT" && zip -q -X -r -y onnxruntime-libs.zip onnxruntime.xcframework LICENSE && swift package compute-checksum onnxruntime-libs.zip && ls -l onnxruntime-libs.zip)
 find "$OUT/onnxruntime.xcframework" -name '*.a' -exec lipo -info {} \;
