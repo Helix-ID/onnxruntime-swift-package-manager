@@ -36,7 +36,7 @@ let package = Package(
                     resources: [.copy("Resources/single_add.onnx")]),
         .binaryTarget(name: "onnxruntime",
                       url: "https://github.com/Helix-ID/onnxruntime-swift-package-manager/releases/download/1.24.2-helix.2/onnxruntime-libs-1.24.2-helix.2.zip",
-                      checksum: "336eae2b8a45e484674d443f5f8f65375e6faca518f72cbd3410ead8b99638b8"),
+                      checksum: "845a46d43e44c1c893661110ef9bf1659fad7b4856982e8683621140465bd29f"),
     ],
     cxxLanguageStandard: .cxx17
 )
