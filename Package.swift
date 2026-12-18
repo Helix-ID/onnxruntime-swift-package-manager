@@ -35,8 +35,8 @@ let package = Package(
                     path: "swift/OnnxRuntimeBindingsTests",
                     resources: [.copy("Resources/single_add.onnx")]),
         .binaryTarget(name: "onnxruntime",
-                      url: "https://github.com/Helix-ID/onnxruntime-swift-package-manager/releases/download/1.24.2-helix.1/onnxruntime-libs-1.24.2-helix.1.zip",
-                      checksum: "3c81f961bfc5981825b49935e41fa126d34468bd3c2df53c08b612a26cd781e5"),
+                      url: "https://github.com/Helix-ID/onnxruntime-swift-package-manager/releases/download/1.24.2-helix.2/onnxruntime-libs-1.24.2-helix.2.zip",
+                      checksum: "336eae2b8a45e484674d443f5f8f65375e6faca518f72cbd3410ead8b99638b8"),
     ],
     cxxLanguageStandard: .cxx17
 )

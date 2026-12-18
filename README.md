@@ -3,7 +3,7 @@
 The ONNX Runtime package that Helix's iOS SDK, HelixVoice, depends on. You don't add it yourself: Xcode fetches it when you add HelixVoice.
 
 - **Objective-C bindings** (`objectivec/`): Microsoft's, from `microsoft/onnxruntime-swift-package-manager` tag 1.24.2, unchanged.
-- **Binary**: ONNX Runtime 1.24.2 built from Microsoft's v1.24.2 source with only the operators of the models in HelixVoice's manifest and only the CPU execution provider, as a library-format xcframework so apps pass App Store validation (ITMS-90208). It's the one file on this repository's release 1.24.2-helix.1. Release 1.24.2 still holds Microsoft's full binary for HelixVoice 2.0.5 and earlier.
+- **Binary**: ONNX Runtime 1.24.2 built from Microsoft's v1.24.2 source with only the operators of the models in HelixVoice's manifest and only the CPU execution provider, as a library-format xcframework so apps pass App Store validation (ITMS-90208). It's the one file on this repository's release 1.24.2-helix.2 (1.24.2-helix.1 lacks the operators of anti-spoof v15.2, splice v4.0.2 and digit STT v10). Release 1.24.2 still holds Microsoft's full binary for HelixVoice 2.0.5 and earlier.
 
 ## Rebuilding the binary
 
